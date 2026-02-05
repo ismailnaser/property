@@ -1,0 +1,53 @@
+{% extends 'base_agent.html' %}
+{% load static %}
+
+{% block title %}
+        home page
+    {% endblock title %}
+        
+    
+    {% block css_dir %}
+
+
+    {% endblock css_dir %}
+
+    {% block main %}
+
+
+
+<!-- Hero Section -->
+<section id="hero" class="hero section">
+
+    <div class="container" >
+
+    <div class="hero-content">
+        <div class="row align-items-center">
+
+        <div  data-aos="fade-right" data-aos-delay="200">
+            <h1 style="text-align: center;">Hello in the agent control</h1>
+
+        </div>
+        </div>
+        </div>
+
+
+
+            <div class="search-form" data-aos="fade-up" data-aos-delay="300">
+            <form action="{% url 'add_property' %}">
+                <div class="row g-3">
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-search w-100">
+                    <i class="bi bi-search"></i>
+                    Add Property
+                    </button>
+                </div>
+                </div>
+            </form>
+            </div>
+
+
+
+        
+
+    {% endblock main %}

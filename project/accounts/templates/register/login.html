@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول | موقع عقارات</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+
+<div class="login-container">
+    <h2>login</h2>
+    <p>Hello in TheProperties</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{form.non_field_errors}}
+
+        {{form.username}}
+        {{form.username.errors}}
+
+
+        {{form.password.errors}}
+        {{form.password}}
+
+        <input type="hidden" name="next" value="{{next}}">
+        <button type="submit">Login</button>
+
+
+        <div class="links">
+            <!-- <a href="#">نسيت كلمة المرور؟</a> -->
+            <a href="{% url 'register' %}">create an new account</a>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>

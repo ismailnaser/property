@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+        home page
+    {% endblock title %}
+        
+    
+    {% block css_dir %}
+
+
+    {% endblock css_dir %}
+
+    {% block main %}
+
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <h1 class="heading-title">Agent Profile</h1>
+              <p class="mb-0">
+                Odio et unde deleniti. Deserunt numquam exercitationem. Officiis quo
+                odio sint voluptas consequatur ut a odio voluptatem. Sit dolorum
+                debitis veritatis natus dolores. Quasi ratione sint. Sit quaerat
+                ipsum dolorem.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div><!-- End Page Title -->
+
+    <!-- Agent Profile Section -->
+    <section id="agent-profile" class="agent-profile section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Agent Profile Card -->
+        <div class="agent-profile-card" data-aos="zoom-in" data-aos-delay="150">
+          <div class="profile-background">
+            <img src="{% static 'assets/img/real-estate/property-exterior-4.webp' %}" alt="Background" class="profile-bg-image">
+          </div>
+
+          <div class="profile-content">
+            <div class="agent-avatar">
+              <img src="{% static 'assets/img/real-estate/agent-7.webp' %}" alt="Agent" class="avatar-image">
+              
+            </div>
+
+            <div class="agent-header">
+              <h1 class="agent-name">Marcus Johnson</h1>
+              <div class="agent-credentials">
+                <div class="verification-badge">
+                  <i class="bi bi-patch-check-fill"></i>
+                  <span>Verified Agent</span>
+                </div>
+              </div>
+
+              <!-- <div class="quick-stats">
+                <div class="quick-stat">
+                  <span class="stat-value">4.9</span>
+                  <div class="star-rating">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                  </div>
+                </div>
+                <div class="quick-stat">
+                  <span class="stat-value">156</span>
+                  <span class="stat-label">Properties Sold</span>
+                </div>
+                <div class="quick-stat">
+                  <span class="stat-value">12+</span>
+                  <span class="stat-label">Years Experience</span>
+                </div>
+              </div>  -->
+            </div>
+          </div>
+        </div>
+
+
+
+        <!-- Main Content Grid -->
+        <div class="main-content-grid" data-aos="fade-up" data-aos-delay="200">
+
+          <!-- Left Content -->
+          <div class="content-main">
+
+            
+
+            
+
+
+
+          <!-- Right Sidebar -->
+          <div class="content-sidebar">
+
+            <!-- Contact Widget -->
+            <div class="contact-widget">
+              <h4>Let's Connect</h4>
+
+              <div class="contact-methods">
+                <a href="tel:+15556789012" class="contact-method primary">
+                  <i class="bi bi-telephone-fill"></i>
+                  <div>
+                    <span class="method-label">Call Now</span>
+                    <span class="method-value">+1 (555) 678-9012</span>
+                  </div>
+                </a>
+
+                <a href="mailto:marcus.johnson@example.com" class="contact-method">
+                  <i class="bi bi-envelope-fill"></i>
+                  <div>
+                    <span class="method-label">Email</span>
+                    <span class="method-value">marcus.johnson@example.com</span>
+                  </div>
+                </a>
+
+                <a href="#" class="contact-method">
+                  <i class="bi bi-whatsapp"></i>
+                  <div>
+                    <span class="method-label">WhatsApp</span>
+                    <span class="method-value">Quick messaging</span>
+                  </div>
+                </a>
+              </div>
+
+            
+            </div>
+
+
+
+
+            <!-- Office Info -->
+            <!-- <div class="office-info">
+              <h4>Office Location</h4>
+              <div class="office-details">
+                <div class="office-address">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <div>
+                    <span>Premier Realty Group</span>
+                    <span>789 Business Plaza, Suite 200<br>Miami, FL 33101</span>
+                  </div>
+                </div>
+                <div class="office-hours">
+                  <i class="bi bi-clock-fill"></i>
+                  <div>
+                    <span>Business Hours</span>
+                    <span>Mon - Fri: 9:00 AM - 7:00 PM<br>Weekends: By Appointment</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div> -->
+
+        <!-- Performance Metrics -->
+        
+
+      </div>
+
+    </section><!-- /Agent Profile Section -->
+
+  </main>
+
+        {% endblock main %}

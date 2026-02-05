@@ -1,0 +1,65 @@
+:root {
+    --bg: #faf7f5;
+    --card-bg: #ffffff;
+    --primary: #9fc594;
+    --primary-hover: #68a664;
+    --text: #333;
+    --muted: #777;
+    --input-bg: #ffffff;
+    --radius: 12px;
+    --shadow: 0 4px 14px rgba(0,0,0,0.07);
+    --border: #dcdcdc;
+}
+
+
+label {
+    display: block;
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+input, textarea {
+    width: 80%;
+    padding: 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    font-size: 15px;
+    transition: border 0.2s;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+textarea {
+    height: 50px;
+    resize: none;
+}
+
+button {
+    width: 80%;
+    padding: 14px;
+    background: #7e8ea0;
+    border: none;
+    border-radius: var(--radius);
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+button:hover {
+    background:  #3a4246;
+}
+
+form{
+    padding: 50px;
+    padding-bottom: 200px;
+}
+
+
+

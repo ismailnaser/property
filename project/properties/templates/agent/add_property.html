@@ -1,0 +1,158 @@
+{% extends 'base_agent.html' %}
+{% load static %}
+
+{% block title %}
+    Add Property
+{% endblock title %}
+
+{% block css_dir %}
+
+    {% static 'css/add_blog.css' %}
+
+
+{% endblock css_dir %}
+
+{% block main %}
+
+        <main class="main">
+
+<!-- Page Title -->
+<div class="page-title">
+    <div class="heading">
+    <div class="container">
+        <div class="row d-flex justify-content-center text-center">
+        <div class="col-lg-8">
+            <h1 class="heading-title">Add Properties</h1>
+        </div>
+        </div>
+    </div>
+    </div>
+    
+</div>
+
+        
+        <form action="" method="post" class="form" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit" class="btn-submit">Publish Property</button>
+        </form> 
+
+
+        <!-- <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="nonfield-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-section">
+                <h3>Basic Information</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ form.title.label_tag }}
+                            {{ form.title }}
+                            {{ form.title.errors }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ form.price.label_tag }}
+                            {{ form.price }}
+                            {{ form.price.errors }}
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    {{ form.description.label_tag }}
+                    {{ form.description }}
+                    {{ form.description.errors }}
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Property Details</h3>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            {{ form.propert_type.label_tag }}
+                            {{ form.propert_type }}
+                            {{ form.propert_type.errors }}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            {{ form.status.label_tag }}
+                            {{ form.status }}
+                            {{ form.status.errors }}
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            {{ form.area.label_tag }}
+                            {{ form.area }}
+                            {{ form.area.errors }}
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ form.bedrooms.label_tag }}
+                            {{ form.bedrooms }}
+                            {{ form.bedrooms.errors }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ form.bathrooms.label_tag }}
+                            {{ form.bathrooms }}
+                            {{ form.bathrooms.errors }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Location & Media</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ form.location.label_tag }}
+                            {{ form.location }}
+                            {{ form.location.errors }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ form.main_image.label_tag }}
+                            {{ form.main_image }}
+                            {{ form.main_image.errors }}
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ form.avaliable.label_tag }}
+                            {{ form.avaliable }}
+                            {{ form.avaliable.errors }}
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            {{ form.agent.label_tag }}
+                            {{ form.agent }}
+                            {{ form.agent.errors }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Publish Property</button>
+            <br><br><br><br>
+        </form>   -->
+
+
+{% endblock main %}
