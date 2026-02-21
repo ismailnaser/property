@@ -6,6 +6,7 @@ from django.urls import reverse, reverse_lazy
 from . import models
 from . import forms
 from django.shortcuts import redirect
+from properties import decorators
 
 
 class Register(generic.CreateView):
@@ -35,3 +36,12 @@ def login_filter(request):
     
     else: 
         return redirect('client')
+    
+
+
+class Profile(decorators.AgentOnly,generic.DetailView):
+
+    model = models.CustomUser
+    template_name = 'agent/profile.html'
+    context_object_name = 'user'
+

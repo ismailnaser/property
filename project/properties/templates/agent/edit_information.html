@@ -1,0 +1,80 @@
+{% extends "base_agent.html" %}
+{% load static %}
+
+
+
+{% block css_dir %}
+
+{% static 'css/profile.css' %}
+
+{% endblock css_dir %}
+
+{% block main %}
+
+<section class="profile-section">
+<div class="container">
+<div class="profile-card">
+<div class="profile-body">
+    <h2 class='title'>Edit My Information</h2>
+
+    <form action="" method="post">
+        {% csrf_token %}
+
+        {% if form.errors %}
+        <div class="alert alert-danger">{{form.errors}}</div>
+            
+        {% endif %}
+
+        <!-- USERNAME -->
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="bi bi-person"></i>
+                        Username
+                    </span>
+                    <div class="info-value">
+                        {{form.username}}
+                    </div>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="bi bi-envelope"></i>
+                        Email
+                    </span>
+                    <div class="info-value">
+                    
+                        {{form.email}}
+                    </div>
+                </div>
+
+                <!-- PHONE -->
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="bi bi-telephone"></i>
+                        Phone
+                    </span>
+                    <div class="info-value">
+                    
+                        {{form.phone_number}}
+                    
+                    </div>
+                </div>
+
+                <button class="reset-btn" type="submit">
+            Save Changes
+        </button>
+
+    </form>
+                
+
+                
+
+                
+            </div>
+</div>
+    </div>
+</section>
+
+
+{% endblock main%}

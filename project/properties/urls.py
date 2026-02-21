@@ -18,6 +18,9 @@ urlpatterns = [
     path('delete_property/<int:pk>/',views.Delete_property.as_view(),name='delete_property'),
     path('add_property/',views.Add_property.as_view(),name='add_property'),
     path('update_property/<int:pk>/',views.Update_property.as_view(),name='update_property'),
+    path('profile_pic/',views.profile_pic,name='profile_pic'),
+    path('delete_profile_pic/',views.delete_profile_pic,name='delete_profile_pic'),
+    path('edit_information/',views.Update_Information.as_view(),name='edit_information'),
 
 
 

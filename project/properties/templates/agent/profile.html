@@ -1,0 +1,130 @@
+{% extends 'base_agent.html' %}
+{% load static %}
+
+{% block title %}
+    Profile
+{% endblock title %}
+
+{% block css_dir %}
+    {% static 'css/profile.css' %}
+{% endblock css_dir %}
+
+{% block main %}
+
+<section class="profile-section">
+    <div class="container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <div class="profile-avatar" onclick="openModal()">
+                    {% if user.profile_pic %}
+                        <img src="{{ user.profile_pic.url }}" alt="Profile Picture">
+                    {% else %}
+                        <img src="{% static 'img/default_pic.jpeg' %}" alt="Profile Picture">
+                    {% endif %}
+                </div>
+                <h2 class="profile-name">{{user.username}}</h2>
+                <p class="profile-role">{{user.role}}</p>
+            </div>
+
+            <!-- modal popup -->
+            <div id="imgModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeModal()">&times;</span>
+                    <h3>Profile Image</h3>
+                    <img id="modalImg" class="modal-img" src="
+                    {% if user.profile_pic %}
+                    {{ user.profile_pic.url }}
+                    {% else %}
+                    {% static 'img/default_pic.jpeg' %}
+                    {% endif %}
+                    " alt="profile-pic">
+
+                    <div class="modal-buttons">
+                        <form action="{% url 'profile_pic' %}" method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <input type="file" name="profile_pic" id="fileInput" style="display: none;" onchange="this.form.submit()">
+                            <button class="btn change" type="button" onclick="document.getElementById('fileInput').click()">Change</button>
+                        </form>
+
+                        <form action="{% url 'delete_profile_pic' %}" method="post">
+                            {% csrf_token %}
+                            <button class="btn delete" type="submit" onclick="return confirm('Are you sure from delete?')">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-body">
+                <!-- USERNAME -->
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="bi bi-person"></i>
+                        Username
+                    </span>
+                    <div class="info-value">
+                        {{user.username}}
+                    </div>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="bi bi-envelope"></i>
+                        Email
+                    </span>
+                    <div class="info-value">
+                        {% if user.email %}
+                            {{user.email}}
+                        {% else %}
+                            <span class="placeholder-text">example@gmail.com</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- PHONE -->
+                <div class="info-item">
+                    <span class="info-label">
+                        <i class="bi bi-telephone"></i>
+                        Phone
+                    </span>
+                    <div class="info-value">
+                        {% if user.phone_number %}
+                            {{user.phone_number}}
+                        {% else %}
+                            <span class="placeholder-text">Example: +972*********</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-footer">
+                <a href="{% url 'edit_information' %}" class="edit-btn">
+                    <i class="bi bi-pencil-square"></i>
+                    Edit my personal information
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function openModal() {
+        document.getElementById("imgModal").style.display = "block";
+    }
+    
+    function closeModal() {
+        document.getElementById("imgModal").style.display = "none";
+    }
+    
+    // عند الضغط خارج النافذة
+    window.onclick = function(e) {
+        let modal = document.getElementById("imgModal");
+        if (e.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+{% endblock main %}

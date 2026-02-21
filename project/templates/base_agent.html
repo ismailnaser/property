@@ -43,10 +43,10 @@
                 text-decoration: underline;
             }
             body {
-                padding-bottom: 60px;
+                padding-bottom: 80px;
             }
             #footer {
-                position: fixed;
+                position: relative;
                 bottom: 0;
                 left: 0;
                 right: 0;
@@ -81,7 +81,7 @@
         <li><a href="{% url 'agent' %}" class="active">Home</a></li>
         <li><a href="{% url 'view_property' %}" class="{% if request.resolver_match.url_name == 'view_property' %}active{% endif %}">View Properties</a></li>
         <li><a href="{% url 'add_property' %}" class="{% if request.resolver_match.url_name == 'add_property' %}active{% endif %}">Add Properties</a></li>
-        <li><a href="#">Profile</a></li>
+        <li><a href="{% url 'profile' user.id %}" class="{% if request.resolver_match.url_name == 'add_property' %}active{% endif %}">Profile</a></li>
         <li><form id="logout-form" action="{% url 'logout' %}" method="POST" style="display: inline;">
                     {% csrf_token %}
                     <a href="#" onclick="this.parentElement.submit();">LOGOUT</a>
@@ -97,10 +97,10 @@
 
     {% endblock main %}
 
-    <footer id="footer" class="footer fixed-bottom w-100">
+    <footer id="footer" class="footer">
 
 
-<div class="footer-bottom">
+<div class="footer">
     <div class="container">
     <div class="row align-items-center">
         <div class="col-lg-6">

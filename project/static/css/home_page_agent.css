@@ -11,12 +11,12 @@ body {
 
 
 
-/* Profile (Left) */
+/* Profile (Left)
 .profile {
     display: flex;
     align-items: center;
     gap: 10px;
-}
+} */
 
 .profile img {
     width: 40px;

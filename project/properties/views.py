@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import redirect, render
 from django.contrib.auth.decorators import login_required
 from django.urls import reverse_lazy
 from . import decorators
@@ -111,8 +111,6 @@ class PropertySearch(decorators.ClientOnly,generic.ListView):
 
 
 
-
-
 # agent views
 
 @login_required
@@ -188,3 +186,59 @@ class Update_property(decorators.AgentOnly,generic.UpdateView):
     form_class=forms.UpdatePropertyForm
     template_name='agent/update_properties.html'
     success_url=reverse_lazy('view_property')
+
+
+
+
+
+
+@login_required
+@decorators.agent_only
+def profile_pic(request):
+
+    user=request.user 
+
+    if request.method=='POST':
+
+        if 'profile_pic' in request.FILES:
+
+            user.profile_pic=request.FILES['profile_pic']
+            user.save()
+            return redirect('profile',pk=user.id)
+        
+    return render(request,'agent/profile.html',{'user':user})
+
+
+@login_required
+@decorators.agent_only
+def delete_profile_pic(request):
+
+    user=request.user
+    if request.method == 'POST':
+
+
+        user.profile_pic.delete(save=False)
+        user.profile_pic=None
+        user.save()
+
+    return redirect('profile',pk=user.id)
+
+
+
+class Update_Information(decorators.AgentOnly,generic.UpdateView):
+
+    model=models.CustomUser
+    form_class=forms.UpdateInformation
+    template_name='agent/edit_information.html'
+
+    
+    def get_object(self):
+        return self.request.user
+    
+    def form_valid(self, form):
+        form.save(commit=True)
+        return super().form_valid(form)
+    
+    def get_success_url(self):
+        return reverse_lazy('profile',kwargs={'pk':self.request.user.id})
+    

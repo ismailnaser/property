@@ -97,3 +97,14 @@ class UpdatePropertyForm(forms.ModelForm):
         return instance
 
 
+
+class UpdateInformation(forms.ModelForm):
+
+
+    class Meta:
+        model=models.CustomUser
+        fields=['username','email','phone_number']
+        # exclude = ['profile_pic']
+
+
+
